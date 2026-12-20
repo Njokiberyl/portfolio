@@ -545,9 +545,9 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
     <div class="box">
       <h3>Say hello</h3>
       <p>The quickest way to reach me is email.</p>
-      <p class="mail" id="mail">berylmungai@gmail.com</p>
+      <p class="mail" id="mail">beryl@newbeginningskwaground.org</p>
       <div class="ctas">
-        <a class="btn" href="mailto:berylmungai@gmail.com">Email me</a>
+        <a class="btn" href="mailto:beryl@newbeginningskwaground.org">Email me</a>
         <button class="btn ghost" id="copy" type="button">Copy address</button><span class="copied" id="copied" aria-live="polite"></span>
       </div>
       <p style="margin:22px 0 0">Based in Kenya · English, Kiswahili, Sheng</p>
@@ -637,7 +637,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
   const copy = document.getElementById('copy');
   copy.addEventListener('click', async () => {
     const out = document.getElementById('copied');
-    try { await navigator.clipboard.writeText('berylmungai@gmail.com'); out.textContent = 'Copied'; }
+    try { await navigator.clipboard.writeText('beryl@newbeginningskwaground.org'); out.textContent = 'Copied'; }
     catch (e) { out.textContent = 'Select the address above to copy it'; }
   });
 }
