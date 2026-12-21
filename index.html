@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beryl Mungai portfolio</title>
-<meta name="claude:search" content="A modern personal portfolio website for a psychologist who works with children, parents and families and is training as a learning designer. Visitors read her story in bold stacked colour panels, try an interactive chat demo of a mental-health support tool, browse a bento grid of course and curriculum work, see impact figures and press features, and find contact details. Huge bold type, floating pill menu, cream background with blue, lime and coral, flat illustrated people, like a creative agency site or designer's online CV.">
+<meta name="claude:search" content="A playful, interactive portfolio for a licensed child and family psychologist who is becoming a learning designer and product builder. The page works like a short course: a progress bar, collectable badges, an interactive help-seeking pathway explaining the mental-health literacy gap, a learning lab with playable mini-lessons for children, parents and teachers with designer's notes, a chat demo of a teen mental-health app, a case study of an online cooking course, a stacked-card career story, impact numbers, press and contact. Huge bold type, cream background with blue, lime, coral and plum, flat illustrations, like a creative studio site or an edtech product page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -18,89 +18,176 @@
 --plum:#9b3f7a;
 --card:light-dark(#ffffff,#1b1922);
 --line:light-dark(#eadfcd,#2c2935);
+--tint:light-dark(#f5ecdd,#18161f);
 --dark:#0b0b10}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.03em}
-h2{font-size:clamp(40px,6.5vw,88px);line-height:.98;font-weight:900}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.03em}
+h2{font-size:clamp(38px,6vw,84px);line-height:.98;font-weight:900}
 h3{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
-p{margin:0 0 1em;max-width:62ch}
+h4{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+p{margin:0 0 1em;max-width:64ch}
 a{color:inherit}
 svg{display:block;max-width:100%}
-.band{padding-block:clamp(64px,9vw,140px);padding-inline:max(5vw,16px)}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(64px,9vw,130px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#0b0b10;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
 .chip i{width:8px;height:8px;border-radius:50%;background:#0b0b10}
+.kicker{display:inline-block;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn svg{width:18px;height:18px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
-/* nav */
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;gap:16px;padding:10px 10px 10px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px -12px rgba(20,16,30,.25)}
+/* progress + nav */
+.prog{position:fixed;inset:0 0 auto 0;height:5px;z-index:30;background:transparent}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--lime))}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(1200px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px -12px rgba(20,16,30,.25)}
 .logo{display:flex;align-items:center;gap:10px;font:800 18px "Inter Tight",sans-serif;text-decoration:none;flex:none}
 .logo b{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#0b0b10;display:grid;place-items:center;font-size:14px}
-nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-nav .scroll a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:10px 14px;border-radius:999px}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .scroll a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:10px 12px;border-radius:999px}
 nav .scroll a:hover{background:var(--bg);color:var(--ink)}
-nav .hire{flex:none;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px}
-@media(max-width:760px){nav .hire{display:none}.logo span{display:none}}
+.tray{flex:none;display:flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;background:var(--bg);font-weight:700;font-size:14px;text-decoration:none}
+.tray i{width:12px;height:12px;border-radius:50%;border:2px solid var(--soft);transition:all .3s}
+.tray i.on{background:var(--lime);border-color:#0b0b10;transform:scale(1.15)}
+.tray span{margin-left:4px}
+@media(max-width:1020px){nav .scroll{display:none}.tray{margin-left:auto}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:40;background:var(--dark);color:#fff;border-radius:999px;padding:12px 20px 12px 12px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,1.4,.4,1);max-width:calc(100% - 24px)}
+.toast.show{transform:translate(-50%,0)}
+.toast b{width:34px;height:34px;flex:none;border-radius:50%;background:var(--lime);color:#0b0b10;display:grid;place-items:center}
 
 /* hero */
-.hero{position:relative;padding-top:clamp(130px,16vw,190px);padding-bottom:0;overflow:hidden}
+.hero{position:relative;padding-top:clamp(130px,15vw,180px);padding-bottom:0;overflow:hidden}
 .glow{position:absolute;border-radius:50%;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
 .glow.a{width:60vw;height:60vw;left:-15vw;top:-10vw;background:radial-gradient(closest-side,rgba(47,111,232,.22),transparent)}
 .glow.b{width:50vw;height:50vw;right:-10vw;top:10vw;background:radial-gradient(closest-side,rgba(255,107,74,.22),transparent);animation-delay:-6s}
 .glow.c{width:40vw;height:40vw;left:30vw;top:30vw;background:radial-gradient(closest-side,rgba(216,242,12,.28),transparent);animation-delay:-12s}
 @keyframes drift{to{transform:translate(4vw,3vw) scale(1.1)}}
 .hero .wrap{position:relative}
-.hero h1{font-size:clamp(40px,8.6vw,128px);line-height:.92;font-weight:900;margin:22px 0 28px}
+.hero h1{font-size:clamp(40px,8.6vw,128px);line-height:.92;font-weight:900;margin:22px 0 30px}
 .hero h1 span{display:block;color:var(--blue)}
-.hero .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0}
+.creds div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.creds b{display:block;font:900 clamp(24px,2.6vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.creds span{font-size:13px;color:var(--soft);line-height:1.3;display:block;margin-top:6px}
+.mod{background:var(--dark);color:#f7f1e8;border-radius:30px;padding:clamp(22px,3vw,32px);box-shadow:0 30px 60px -30px rgba(47,111,232,.7);transform:rotate(1.5deg)}
+.mod .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.mod small{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+.ring{width:64px;height:64px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px "Inter Tight",sans-serif}
+.mod h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+.mod p{color:#c9c2d2;font-size:15px}
+.mod ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mod li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:#1b1922;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s}
+.mod li a:hover{background:#24212d}
+.mod li i{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #4b4657;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.mod li.done i{background:var(--lime);border-color:var(--lime);color:#0b0b10}
+.mod li em{margin-left:auto;font-style:normal;font-size:13px;color:#8c8597;white-space:nowrap}
 .people{margin-top:clamp(36px,5vw,64px);width:100%;height:auto}
-@media(max-width:760px){.hero .row{grid-template-columns:1fr}}
+@media(max-width:900px){.hero .row{grid-template-columns:1fr}.mod{transform:none}.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* marquee */
 .mq{overflow:hidden;padding:24px 0;margin-top:-30px}
 .marq{background:var(--ink);color:var(--bg);overflow:hidden;padding:20px 0;transform:rotate(-1.2deg);margin:0 -3%}
-.marq div{display:flex;gap:44px;width:max-content;animation:slide 32s linear infinite;font:800 clamp(22px,2.6vw,34px) "Inter Tight",sans-serif;letter-spacing:-.02em}
+.marq div{display:flex;gap:44px;width:max-content;animation:slide 34s linear infinite;font:800 clamp(22px,2.6vw,34px) "Inter Tight",sans-serif;letter-spacing:-.02em}
 .marq span{display:flex;align-items:center;gap:44px;white-space:nowrap}
 .marq span:after{content:"";width:14px;height:14px;border-radius:50%;background:var(--lime)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* story stack */
-.story-head{padding-bottom:20px}
-.stack{padding-inline:max(5vw,16px);padding-bottom:clamp(64px,9vw,120px)}
-.panel{position:sticky;top:96px;max-width:1240px;margin:0 auto 28px;border-radius:36px;min-height:min(560px,78vh);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;box-shadow:0 -10px 40px -20px rgba(0,0,0,.35)}
-.panel .txt{padding:clamp(28px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center}
-.panel .yr{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;margin-bottom:18px}
-.panel h3{font-size:clamp(34px,5vw,68px);line-height:.95;font-weight:900;letter-spacing:-.035em;margin-bottom:20px}
-.panel p{font-size:18px;opacity:.92}
-.panel .pic{position:relative}
-.panel .pic svg{position:absolute;inset:0;width:100%;height:100%}
-.p1{background:var(--blue);color:#fff}
-.p2{background:var(--coral);color:#1a0d08}
-.p2 .yr{background:rgba(0,0,0,.1)}
-.p3{background:var(--lime);color:#0b0b10}
-.p3 .yr{background:rgba(0,0,0,.08)}
-.p4{background:var(--plum);color:#fff}
-@media(max-width:760px){.panel{grid-template-columns:1fr;position:relative;top:auto;min-height:0}.panel .pic{height:220px}}
+/* gap pathway */
+.gap .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end;margin-bottom:44px}
+.gap h2 em{font-style:normal;color:var(--coral)}
+.who{display:inline-flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;margin-bottom:26px}
+.who button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;font-weight:700;cursor:pointer}
+.who button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.path:before{content:"";position:absolute;left:4%;right:4%;top:44px;height:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 24px);opacity:.25}
+.stone{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:18px 16px 18px;cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.stone:hover{transform:translateY(-4px)}
+.stone .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:900 22px "Inter Tight",sans-serif;margin-bottom:14px;background:var(--tint);transition:background .25s}
+.stone b{display:block;font:800 19px/1.2 "Inter Tight",sans-serif}
+.stone > span:last-child{display:block}
+.stone b + span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.stone[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.stone[aria-pressed=true] b + span{color:inherit;opacity:.75}
+.stone[aria-pressed=true] .n{background:var(--lime);color:#0b0b10}
+.stone.broken .n{background:var(--coral);color:#1a0d08}
+.reveal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.reveal div{border-radius:26px;padding:24px 26px}
+.reveal .bad{background:#ffe1d8;color:#1a0d08}
+.reveal .good{background:var(--lime);color:#0b0b10}
+.reveal h4{margin-bottom:8px}
+.reveal p{margin:0;font:700 clamp(18px,1.7vw,22px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.src{font-size:14px;color:var(--soft);margin-top:16px}
+@media(max-width:900px){.gap .intro,.reveal{grid-template-columns:1fr}.path{grid-template-columns:1fr}.path:before{display:none}.stone{display:flex;align-items:center;gap:14px}.stone .n{margin:0;flex:none}}
 
-/* gap */
-.gap .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
-.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.aud article{background:var(--card);border-radius:28px;padding:30px;border:1px solid var(--line);transition:transform .3s}
-.aud article:hover{transform:translateY(-6px) rotate(-.5deg)}
-.aud .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:20px}
-.aud blockquote{margin:12px 0 16px;font:700 19px/1.35 "Inter Tight",sans-serif;color:var(--blue)}
-.aud ul{margin:0;padding-left:18px;color:var(--soft);font-size:16px}
-.aud li{margin-bottom:8px}
-@media(max-width:900px){.gap .top,.aud{grid-template-columns:1fr}}
+/* lab */
+.lab{background:var(--tint)}
+.lab .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tabs button{min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:10px}
+.tabs button i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
+.tabs button.done i{background:var(--lime);border-color:var(--lime)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.lesson{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.lesson[hidden]{display:none}
+.play{border-radius:32px;padding:clamp(22px,3.5vw,40px);min-height:460px;display:flex;flex-direction:column}
+.play.kids{background:var(--blue);color:#fff}
+.play.parents{background:var(--coral);color:#1a0d08}
+.play.teachers{background:var(--lime);color:#0b0b10}
+.play .meta{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px;opacity:.85;margin-bottom:18px}
+.play h3{font-size:clamp(26px,3vw,40px);line-height:1.05;margin-bottom:22px;font-weight:900;letter-spacing:-.03em}
+.scene{font:700 clamp(19px,1.8vw,23px)/1.4 "Inter Tight",sans-serif;letter-spacing:-.01em;margin-bottom:20px;max-width:46ch}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts.col{flex-direction:column}
+.opt{min-height:50px;padding:10px 20px;border-radius:18px;border:2px solid currentColor;background:transparent;font-weight:700;cursor:pointer;text-align:left;transition:transform .15s,background .2s}
+.opt:hover{transform:translateY(-2px)}
+.kids .opt{border-color:rgba(255,255,255,.6)}
+.kids .opt.picked{background:#fff;color:#0b0b10;border-color:#fff}
+.parents .opt.picked,.teachers .opt.picked{background:#0b0b10;color:#fff;border-color:#0b0b10}
+.fb{margin-top:18px;border-radius:20px;padding:16px 18px;font-size:16px;line-height:1.5;animation:pop .35s ease-out}
+.kids .fb{background:rgba(0,0,0,.2)}
+.parents .fb{background:rgba(255,255,255,.55)}
+.teachers .fb{background:rgba(255,255,255,.6)}
+.fb strong{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;margin-bottom:4px}
+.next{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.next .btn{min-height:46px;padding:0 20px;font-size:15px}
+.kids .next .btn{background:#fff;color:#0b0b10;border-color:#fff}
+.kids .next .btn.ghost{background:transparent;color:#fff}
+.parents .next .btn,.teachers .next .btn{background:#0b0b10;color:#fff;border-color:#0b0b10}
+.parents .next .btn.ghost,.teachers .next .btn.ghost{background:transparent;color:#0b0b10}
+.dots{display:flex;gap:6px}
+.dots i{width:28px;height:6px;border-radius:9px;background:currentColor;opacity:.25}
+.dots i.on{opacity:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{position:relative;min-height:84px;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid #0b0b10;background:rgba(255,255,255,.55);font-weight:600;font-size:15px;line-height:1.35;cursor:pointer;transition:transform .15s,background .2s}
+.card:hover{transform:translateY(-2px)}
+.card[aria-pressed=true]{background:#0b0b10;color:#fff;padding-top:28px}
+.card[aria-pressed=true]:after{content:"Flagged";position:absolute;top:8px;right:10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+.card .verdict{display:block;margin-top:8px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;background:#fff;color:#0b0b10}
+.card .verdict.u{background:#ff4d40;color:#fff}
+.card .verdict.c{background:#ffb21c;color:#0b0b10}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(22px,3vw,34px)}
+.notes h4{color:var(--blue);margin-bottom:6px}
+.notes .blk{padding:16px 0;border-bottom:1px dashed var(--line)}
+.notes .blk:first-of-type{padding-top:8px}
+.notes .blk:last-child{border:0;padding-bottom:0}
+.notes p{margin:0;font-size:15.5px;color:var(--soft)}
+.notes ul{margin:0;padding-left:18px;font-size:15.5px;color:var(--soft)}
+.notes li{margin-bottom:6px}
+.notes .tag{display:inline-block;font-size:13px;font-weight:700;background:var(--tint);border-radius:999px;padding:5px 12px;margin:4px 4px 0 0;color:var(--ink)}
+.honest{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.lesson{grid-template-columns:1fr}.play{min-height:0}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
 
 /* chatcare */
 .cc{background:var(--dark);color:#f7f1e8;position:relative;overflow:hidden}
@@ -108,19 +195,25 @@ nav .hire{flex:none;background:var(--ink);color:var(--bg);text-decoration:none;f
 .cc .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(32px,6vw,90px);align-items:center}
 .cc .lede{color:#c9c2d2}
 .cc h2 span{color:var(--lime)}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0}
+.cc .kicker{color:var(--lime)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0}
 .tri div{border-radius:20px;padding:16px;background:#1b1922;border:2px solid #2c2935;transition:all .35s}
 .tri b{display:flex;align-items:center;gap:8px;font-family:"Inter Tight",sans-serif;font-size:18px}
 .tri b:before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
 .tri span{font-size:14px;color:#a9a2b3;display:block;margin-top:4px}
 .tri .g{color:#41d17a}.tri .a{color:#ffb21c}.tri .r{color:#ff4d40}
 .tri div.on{border-color:currentColor;background:#24212d;transform:scale(1.04)}
-.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 26px;padding:0;list-style:none}
-.steps li{background:#1b1922;border-radius:18px;padding:16px;font-size:15px;color:#c9c2d2}
-.steps strong{display:block;color:#fff;font-size:16px}
-.status{display:flex;flex-wrap:wrap;gap:10px}
-.status span{border:1px solid #3a3646;border-radius:999px;padding:8px 14px;font-size:15px}
-.status b{color:var(--lime)}
+.road{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:0}
+.road li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:0 0 18px;position:relative}
+.road li:before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:2px;background:#2c2935}
+.road li:last-child:before{display:none}
+.road i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;background:#1b1922;border:2px solid #3a3646}
+.road li.done i{background:var(--lime);color:#0b0b10;border-color:var(--lime)}
+.road li.now i{border-color:var(--lime);color:var(--lime)}
+.road strong{display:block;color:#fff}
+.road span{font-size:15px;color:#a9a2b3}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.roles span{border:1px solid #3a3646;border-radius:999px;padding:8px 14px;font-size:14px}
 .phone{background:#000;border-radius:46px;padding:12px;box-shadow:0 40px 80px -30px rgba(47,111,232,.6),0 0 0 2px #2c2935;transform:rotate(2deg)}
 .screen{background:#f6f1ea;border-radius:36px;overflow:hidden;color:#0b0b10}
 .bar{background:#fff;padding:18px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eadfcd}
@@ -130,10 +223,10 @@ nav .hire{flex:none;background:var(--ink);color:var(--bg);text-decoration:none;f
 .lang{display:flex;gap:6px;padding:10px 12px;background:#fff}
 .lang button{flex:1;min-height:44px;border-radius:999px;border:0;background:#f1ebe2;font:700 14px Inter,sans-serif;color:#0b0b10;cursor:pointer}
 .lang button[aria-pressed=true]{background:#0b0b10;color:#fff}
-.msgs{height:330px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msgs{height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .m{max-width:84%;padding:11px 15px;border-radius:22px;font-size:15px;line-height:1.45;animation:pop .35s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
-.m.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.m.me{align-self:flex-end;background:#2f6fe8;color:#fff;border-bottom-right-radius:6px}
 .m.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
 .m.sys{align-self:center;font-size:13px;background:#0b0b10;color:#fff;border-radius:999px;padding:6px 12px}
 .typing{align-self:flex-start;background:#fff;border-radius:22px;padding:14px 16px;display:flex;gap:5px}
@@ -142,42 +235,94 @@ nav .hire{flex:none;background:var(--ink);color:var(--bg);text-decoration:none;f
 @keyframes dot{50%{transform:translateY(-5px);opacity:.5}}
 .picks{display:grid;gap:8px;padding:12px;background:#fff}
 .picks button{min-height:44px;text-align:left;padding:10px 16px;border-radius:18px;border:2px solid #eadfcd;background:#fff;font:600 14px Inter,sans-serif;color:#0b0b10;cursor:pointer;transition:border-color .2s}
-.picks button:hover{border-color:var(--blue)}
+.picks button:hover{border-color:#2f6fe8}
 .note{font-size:14px;color:#a9a2b3;margin-top:18px}
-@media(max-width:900px){.cc .wrap{grid-template-columns:1fr}.phone{max-width:430px;transform:none}.steps,.tri{grid-template-columns:1fr}}
+@media(max-width:900px){.cc .wrap{grid-template-columns:1fr}.phone{max-width:430px;transform:none}.tri{grid-template-columns:1fr}}
 
-/* work bento */
-.work .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
-.tile{border-radius:32px;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:transform .3s}
-.tile:hover{transform:translateY(-6px)}
-.tile .art{height:220px;flex:none}
-.tile .art svg{width:100%;height:100%}
-.tile .body{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
-.tile .meta{font-size:14px;font-weight:700;opacity:.75;margin-bottom:8px}
-.tile h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:14px}
-.tile ul{margin:0 0 20px;padding-left:18px;font-size:16px;opacity:.9}
-.tile li{margin-bottom:6px}
-.tile .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#0b0b10;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:15px}
-.tile .go.muted{background:rgba(0,0,0,.08);color:inherit}
-.t1{grid-column:span 4;background:var(--coral);color:#1a0d08}
-.t1 .art{height:280px}
-.t2{grid-column:span 2;background:var(--blue);color:#fff}
-.t2 .go{background:#fff;color:#0b0b10}
-.t3{grid-column:span 3;background:var(--card);border:1px solid var(--line)}
-.t3 .go.muted{background:var(--bg)}
-.t4{grid-column:span 3;background:var(--lime);color:#0b0b10}
-@media(max-width:900px){.t1,.t2,.t3,.t4{grid-column:span 6}}
+/* jollof case study */
+.jol .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.jol h2 span{color:var(--coral)}
+.why{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:10px}
+.why li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-size:16px}
+.why li b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--coral);color:#1a0d08;font:900 16px "Inter Tight",sans-serif}
+.why strong{display:block}
+.browser{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(242,88,58,.55)}
+.chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--tint);border-bottom:1px solid var(--line)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+.chrome span{margin-left:10px;flex:1;background:var(--card);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jbody{padding:clamp(18px,3vw,28px)}
+.jhero{background:#f2583a;color:#1a0d08;border-radius:20px;padding:20px 22px;margin-bottom:16px;position:relative;overflow:hidden}
+.jhero small{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.jhero strong{display:block;font:900 clamp(30px,3.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:6px 0 4px}
+.jhero svg{position:absolute;right:-10px;bottom:-18px;width:150px;opacity:.9}
+.jmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.jmap div{border-radius:16px;padding:12px;background:var(--tint);font-size:13px;color:var(--soft)}
+.jmap b{display:block;font:900 13px "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink)}
+.jmap em{display:block;font-style:normal;font-weight:700;color:var(--ink);font-size:15px;margin-top:2px}
+.pattern{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px;font-size:13px;font-weight:700}
+.pattern span{background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 12px}
+.pattern span:nth-child(odd){background:var(--lime);color:#0b0b10}
+.check{border:2px solid var(--ink);border-radius:20px;padding:18px}
+.check h4{color:#d9381f;margin-bottom:6px}
+.check p{font-size:16px;margin-bottom:12px}
+.check .opts .opt{min-height:44px;padding:8px 16px;font-size:15px}
+.check .opt.right{background:#41d17a;border-color:#41d17a;color:#0b0b10}
+.check .opt.wrong{background:#ffe1d8;border-color:#ff6b4a;color:#1a0d08}
+.check .fb{background:var(--tint);margin-top:12px}
+.credit{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.jol .grid{grid-template-columns:1fr}}
+
+/* lenses */
+.lens .rows{display:grid;gap:12px;margin-top:40px}
+.lens .row{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;gap:12px}
+.lens .row div{border-radius:24px;padding:20px 24px;font:700 clamp(17px,1.6vw,20px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.01em;min-height:100%}
+.lens .ps{background:var(--plum);color:#fff}
+.lens .ld{background:var(--blue);color:#fff}
+.lens small{display:block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.lens .arr{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.lens .arr svg{width:24px;height:24px}
 .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .skills span{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;transition:all .2s}
 .skills span:hover{background:var(--lime);border-color:var(--lime);color:#0b0b10}
+@media(max-width:760px){.lens .rows{gap:32px}.lens .row{grid-template-columns:1fr}.lens .arr{margin:-4px auto;transform:rotate(90deg)}}
+
+/* story stack */
+.story-head{padding-bottom:20px}
+.stack{padding-inline:max(5vw,16px);padding-bottom:clamp(64px,9vw,120px)}
+.panel{position:sticky;top:96px;max-width:1240px;margin:0 auto 28px;border-radius:36px;min-height:min(520px,76vh);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;box-shadow:0 -10px 40px -20px rgba(0,0,0,.35)}
+.panel .txt{padding:clamp(28px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.panel .yr{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;margin-bottom:18px}
+.panel h3{font-size:clamp(32px,4.6vw,64px);line-height:.95;font-weight:900;letter-spacing:-.035em;margin-bottom:20px}
+.panel p{font-size:18px;opacity:.92}
+.panel .pic{position:relative}
+.panel .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.p1{background:var(--blue);color:#fff}
+.p2{background:var(--coral);color:#1a0d08}.p2 .yr{background:rgba(0,0,0,.1)}
+.p3{background:var(--lime);color:#0b0b10}.p3 .yr{background:rgba(0,0,0,.08)}
+.p4{background:var(--plum);color:#fff}
+@media(max-width:760px){.panel{grid-template-columns:1fr;position:relative;top:auto;min-height:0}.panel .pic{height:200px}}
+
+/* more work */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.tile{border-radius:30px;padding:28px;display:flex;flex-direction:column;transition:transform .3s}
+.tile:hover{transform:translateY(-6px)}
+.tile .meta{font-size:14px;font-weight:700;opacity:.75;margin-bottom:8px}
+.tile h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
+.tile ul{margin:0 0 20px;padding-left:18px;font-size:16px;opacity:.92}
+.tile li{margin-bottom:6px}
+.tile .go{margin-top:auto;align-self:flex-start;display:inline-flex;background:#0b0b10;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:15px}
+.tile .go.muted{background:rgba(0,0,0,.08);color:inherit}
+.t2{background:var(--blue);color:#fff}.t2 .go{background:#fff;color:#0b0b10}
+.t3{background:var(--card);border:1px solid var(--line)}.t3 .go.muted{background:var(--tint)}
+.t4{background:var(--lime);color:#0b0b10}
+@media(max-width:900px){.bento{grid-template-columns:1fr}}
 
 /* impact */
 .impact{background:var(--blue);color:#fff}
 .impact h2 span{color:var(--lime)}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:50px}
 .nums div{border-top:2px solid rgba(255,255,255,.35);padding-top:20px}
-.nums b{display:block;font:900 clamp(48px,6vw,88px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.nums b{display:block;font:900 clamp(46px,6vw,88px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
 .nums span{opacity:.85;font-size:16px}
 .grow{margin-top:56px;display:grid;gap:12px;max-width:820px}
 .grow .row{display:grid;grid-template-columns:140px minmax(0,1fr) 92px;gap:14px;align-items:center;font-weight:600}
@@ -202,12 +347,18 @@ nav .hire{flex:none;background:var(--ink);color:var(--bg);text-decoration:none;f
 /* contact */
 .contact{background:var(--dark);color:#f7f1e8;position:relative;overflow:hidden}
 .contact .wrap{position:relative}
-.contact h2{font-size:clamp(56px,12vw,180px);line-height:.88}
+.contact h2{font-size:clamp(54px,11vw,170px);line-height:.88}
 .contact h2 span{color:var(--lime)}
 .contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:48px;align-items:start}
 .contact .lede{color:#c9c2d2}
-.want{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.want{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .want li{background:#1b1922;border:1px solid #2c2935;border-radius:999px;padding:10px 16px;font-size:15px}
+.cert{border:2px dashed #3a3646;border-radius:26px;padding:22px 24px}
+.cert h4{color:var(--lime);margin-bottom:8px}
+.cert p{margin:0;color:#c9c2d2}
+.cert .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cert .badges span{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;border:1px solid #3a3646;color:#8c8597}
+.cert .badges span.on{background:var(--lime);border-color:var(--lime);color:#0b0b10}
 .mailbox{background:var(--lime);color:#0b0b10;border-radius:32px;padding:clamp(26px,4vw,44px)}
 .mail{display:block;font:800 clamp(20px,2.6vw,32px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;word-break:break-word;margin:8px 0 24px;text-decoration:none}
 .mailbox .btn{border-color:#0b0b10}
@@ -222,18 +373,22 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
 </head>
 <body>
 
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+
 <nav aria-label="Main">
   <a class="logo" href="#top"><b>BM</b><span>Beryl Mungai</span></a>
   <div class="scroll">
-    <a href="#story">Story</a>
     <a href="#gap">The gap</a>
+    <a href="#lab">Try a lesson</a>
     <a href="#chatcare">ChatCare</a>
-    <a href="#work">Work</a>
+    <a href="#jollof">Jollof 101</a>
+    <a href="#story">My story</a>
     <a href="#impact">Impact</a>
-    <a href="#featured">Featured</a>
   </div>
-  <a class="hire" href="#contact">Hire me</a>
+  <a class="tray" href="#lab" id="tray" aria-label="Activities tried: 0 of 5"><i></i><i></i><i></i><i></i><i></i><span id="trayN">0/5</span></a>
 </nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><b>✓</b><span id="toastT"></span></div>
 
 <header class="hero band" id="top">
   <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
@@ -241,15 +396,36 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
     <span class="chip"><i></i>Open to learning &amp; instructional design internships</span>
     <h1>A psychologist learning to be a <span>learning designer.</span></h1>
     <div class="row">
-      <p class="lede">I'm Beryl Mungai, a licensed psychologist from Kenya who works with children, parents and families. I founded New Beginnings Kwa Ground, I'm building Kujali ChatCare, and I'm studying for an M.Ed. in Learning Design &amp; Technologies at Arizona State University.</p>
-      <div class="ctas">
-        <a class="btn" href="#work">See my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="#chatcare">Try ChatCare</a>
+      <div>
+        <p class="lede">I'm Beryl Mungai, a licensed psychologist with 6+ years of work with children, parents and families in Kenya. Now I build the learning they never had: school programs, parent courses, storybooks, and Kujali ChatCare, a mental-health app for teens. I'm studying for an M.Ed. in Learning Design &amp; Technologies at Arizona State University.</p>
+        <div class="creds">
+          <div><b>6+ yrs</b><span>licensed psychologist, children &amp; families</span></div>
+          <div><b>10,100+</b><span>students, parents &amp; teachers reached</span></div>
+          <div><b>3</b><span>languages: English, Kiswahili, Sheng</span></div>
+          <div><b>1</b><span>app heading to pilot, Dec 2026</span></div>
+        </div>
+        <div class="ctas">
+          <a class="btn" href="#lab">Try a lesson I designed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="#chatcare">See the app</a>
+        </div>
       </div>
+      <aside class="mod" aria-label="This portfolio as a course">
+        <div class="top">
+          <div><small>Portfolio · Module 0</small><h3 style="margin-top:6px">This page is built like a course.</h3></div>
+          <div class="ring" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="none" stroke="#2c2935" stroke-width="7"/><circle id="ringArc" cx="32" cy="32" r="27" fill="none" stroke="#d8f20c" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" style="transition:stroke-dashoffset .6s"/></svg><b id="ringN">0/5</b></div>
+        </div>
+        <p><b style="color:#fff">Learning objective:</b> by the end, you'll be able to explain why children need mental-health learning designed by someone who understands both minds and lessons. Try 5 short activities (about 6 minutes) to earn your badges.</p>
+        <ol id="modList">
+          <li data-k="feel"><a href="#lab" data-tab="kids"><i>1</i>Feelings detective<em>for children</em></a></li>
+          <li data-k="talk"><a href="#lab" data-tab="parents"><i>2</i>The slammed door<em>for parents</em></a></li>
+          <li data-k="signs"><a href="#lab" data-tab="teachers"><i>3</i>Notice, then refer<em>for teachers</em></a></li>
+          <li data-k="chat"><a href="#chatcare"><i>4</i>Chat with Kujali<em>for teens</em></a></li>
+          <li data-k="jollof"><a href="#jollof"><i>5</i>A Jollof 101 self-check<em>ASU course</em></a></li>
+        </ol>
+      </aside>
     </div>
 
     <svg class="people" viewBox="0 0 1200 300" role="img" aria-label="Illustration of a child, a teen with a phone, a parent, a teacher and a toddler with a storybook standing together">
-      <!-- child with balloon -->
       <g transform="translate(40 40)">
         <path d="M70 40 v90" stroke="#0b0b10" stroke-width="2"/>
         <ellipse cx="70" cy="30" rx="26" ry="32" fill="#d8f20c"/>
@@ -257,7 +433,6 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
         <path d="M46 146 q24 -30 48 0 q-6 -20 -24 -20 q-18 0 -24 20z" fill="#0b0b10"/>
         <path d="M34 260 v-60 q0 -30 36 -30 q36 0 36 30 v60z" fill="#2f6fe8"/>
       </g>
-      <!-- teen with phone -->
       <g transform="translate(220 0)">
         <circle cx="90" cy="70" r="34" fill="#8a5638"/>
         <path d="M54 66 q36 -50 72 0 q4 -40 -36 -44 q-40 4 -36 44z" fill="#0b0b10"/>
@@ -266,19 +441,16 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
         <rect x="108" y="168" width="34" height="56" rx="8" fill="#0b0b10" transform="rotate(-14 125 196)"/>
         <rect x="113" y="174" width="24" height="40" rx="4" fill="#2f6fe8" transform="rotate(-14 125 196)"/>
       </g>
-      <!-- parent -->
       <g transform="translate(440 -10)">
         <circle cx="110" cy="70" r="38" fill="#7a4a32"/>
         <path d="M70 70 q0 -60 40 -60 q40 0 40 60 q30 10 20 60 q-20 -30 -20 -60 q-10 -30 -40 -30 q-30 0 -40 30z" fill="#0b0b10"/>
         <path d="M30 310 v-140 q0 -60 80 -60 q80 0 80 60 v140z" fill="#9b3f7a"/>
         <path d="M70 190 q40 30 110 0" stroke="#7a4a32" stroke-width="20" stroke-linecap="round" fill="none"/>
       </g>
-      <!-- speech bubble -->
       <g transform="translate(650 30)">
         <path d="M0 20 a20 20 0 0 1 20 -20 h110 a20 20 0 0 1 20 20 v40 a20 20 0 0 1 -20 20 h-80 l-24 22 v-22 h-6 a20 20 0 0 1 -20 -20z" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
         <circle cx="45" cy="40" r="7" fill="#2f6fe8"/><circle cx="75" cy="40" r="7" fill="#ff6b4a"/><circle cx="105" cy="40" r="7" fill="#d8f20c" stroke="#0b0b10" stroke-width="1.5"/>
       </g>
-      <!-- teacher -->
       <g transform="translate(820 0)">
         <circle cx="100" cy="70" r="34" fill="#5e3a26"/>
         <path d="M66 60 q34 -40 68 0 v-6 q-34 -30 -68 0z" fill="#0b0b10"/>
@@ -288,7 +460,6 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
         <rect x="200" y="40" width="130" height="90" rx="12" fill="#0e6f6a"/>
         <path d="M222 70 h70 M222 92 h50" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
       </g>
-      <!-- toddler with book -->
       <g transform="translate(1060 110)">
         <circle cx="60" cy="40" r="26" fill="#8a5638"/>
         <path d="M34 34 q26 -30 52 0 q-6 -16 -26 -16 q-20 0 -26 16z" fill="#0b0b10"/>
@@ -302,13 +473,231 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
 
 <div class="mq"><div class="marq" aria-hidden="true">
   <div>
-    <span>Child &amp; family psychologist</span><span>Learning designer in training</span><span>Curriculum builder</span><span>English · Kiswahili · Sheng</span><span>Founder, Kujali ChatCare</span><span>M.Ed. LDT, Arizona State</span>
-    <span>Child &amp; family psychologist</span><span>Learning designer in training</span><span>Curriculum builder</span><span>English · Kiswahili · Sheng</span><span>Founder, Kujali ChatCare</span><span>M.Ed. LDT, Arizona State</span>
+    <span>Licensed psychologist</span><span>Learning designer</span><span>Product builder</span><span>English · Kiswahili · Sheng</span><span>Founder, Kujali ChatCare</span><span>M.Ed. LDT, Arizona State</span>
+    <span>Licensed psychologist</span><span>Learning designer</span><span>Product builder</span><span>English · Kiswahili · Sheng</span><span>Founder, Kujali ChatCare</span><span>M.Ed. LDT, Arizona State</span>
   </div>
 </div></div>
 
-<section id="story" class="band story-head">
+<section id="gap" class="gap band">
   <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="kicker">01 · The gap</span>
+        <h2>You can't ask for help with something you <em>don't have words for.</em></h2>
+      </div>
+      <div>
+        <p class="lede">Help starts long before therapy. First, someone has to notice something is wrong, have a word for it, know it's common and treatable, know where to go, and feel safe enough to ask. Psychologists call this <b>mental health literacy</b>.</p>
+        <p class="lede">When one step is missing, a child doesn't get help. Not because help doesn't exist, but because nobody around them could recognise what they needed. Learning is how you rebuild the missing steps.</p>
+      </div>
+    </div>
+
+    <div class="who" role="tablist" aria-label="Whose path">
+      <button role="tab" aria-selected="true" data-w="child">A child</button>
+      <button role="tab" aria-selected="false" data-w="parent">A parent</button>
+      <button role="tab" aria-selected="false" data-w="teacher">A teacher</button>
+    </div>
+    <div class="path" id="path">
+      <button class="stone" data-s="0" aria-pressed="true"><span class="n">1</span><span><b>Notice</b><span>something feels off</span></span></button>
+      <button class="stone" data-s="1" aria-pressed="false"><span class="n">2</span><span><b>Name it</b><span>have a word for it</span></span></button>
+      <button class="stone" data-s="2" aria-pressed="false"><span class="n">3</span><span><b>Understand</b><span>it's common &amp; treatable</span></span></button>
+      <button class="stone" data-s="3" aria-pressed="false"><span class="n">4</span><span><b>Know where</b><span>to go for help</span></span></button>
+      <button class="stone" data-s="4" aria-pressed="false"><span class="n">5</span><span><b>Feel safe</b><span>enough to ask</span></span></button>
+    </div>
+    <div class="reveal" aria-live="polite">
+      <div class="bad"><h4>Where it breaks</h4><p id="rBad"></p></div>
+      <div class="good"><h4>What learning design can do</h4><p id="rGood"></p></div>
+    </div>
+    <p class="src">Tap each step, then switch between a child, a parent and a teacher. "Mental health literacy" is a term from psychology research (Jorm and colleagues, 1997).</p>
+  </div>
+</section>
+
+<section id="lab" class="lab band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">02 · The learning lab</span>
+        <h2>Don't read about my work. Try it.</h2>
+      </div>
+      <p class="lede">Three short lessons, one each for children, parents and teachers. Play them as a learner, then read my designer's notes beside each one: the objective, the strategy and the psychology behind it.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Lessons">
+      <button role="tab" id="tab-kids" aria-controls="ls-kids" aria-selected="true" data-k="feel"><i></i>For children</button>
+      <button role="tab" id="tab-parents" aria-controls="ls-parents" aria-selected="false" data-k="talk"><i></i>For parents</button>
+      <button role="tab" id="tab-teachers" aria-controls="ls-teachers" aria-selected="false" data-k="signs"><i></i>For teachers</button>
+    </div>
+
+    <!-- KIDS -->
+    <div class="lesson" id="ls-kids" role="tabpanel" aria-labelledby="tab-kids">
+      <div class="play kids">
+        <div class="meta"><span>Feelings detective · ages 8–12</span><div class="dots" id="kDots"><i class="on"></i><i></i><i></i></div></div>
+        <h3 id="kTitle">How might they feel?</h3>
+        <p class="scene" id="kScene"></p>
+        <div class="opts" id="kOpts"></div>
+        <div id="kFb"></div>
+        <div class="next" id="kNext"></div>
+      </div>
+      <aside class="notes" aria-label="Designer's notes: Feelings detective">
+        <h3 style="margin-bottom:6px">Designer's notes</h3>
+        <div class="blk"><h4>Objective</h4><p>Given a short story, the learner names at least one feeling a character might have and links it to what happened or to a body clue.</p></div>
+        <div class="blk"><h4>Strategy</h4><ul><li>Stories, not definitions. Children practise naming feelings in someone else first, which feels safer than talking about themselves.</li><li>Feedback never calls a feeling "wrong". It gently redirects and shows that two feelings can be true at once.</li><li>The last story ends with asking for help, so the lesson finishes on what to do.</li></ul></div>
+        <div class="blk"><h4>The psychology</h4><p>Naming a feeling (emotion labelling) is a core social-emotional skill. Children who can name a feeling can ask for help with it.</p><span class="tag">Social-emotional learning</span><span class="tag">Scaffolding</span><span class="tag">Formative feedback</span></div>
+      </aside>
+    </div>
+
+    <!-- PARENTS -->
+    <div class="lesson" id="ls-parents" role="tabpanel" aria-labelledby="tab-parents" hidden>
+      <div class="play parents">
+        <div class="meta"><span>The slammed door · branching scenario</span><span id="pStep">Step 1 of 2</span></div>
+        <h3>What do you do?</h3>
+        <p class="scene" id="pScene"></p>
+        <div class="opts col" id="pOpts"></div>
+        <div id="pFb"></div>
+        <div class="next" id="pNext"></div>
+      </div>
+      <aside class="notes" aria-label="Designer's notes: The slammed door">
+        <h3 style="margin-bottom:6px">Designer's notes</h3>
+        <div class="blk"><h4>Objective</h4><p>A parent responds to a teen's distress by listening and naming the feeling before giving advice or rules.</p></div>
+        <div class="blk"><h4>Strategy</h4><ul><li>A branching scenario lets parents try common reactions and see what happens, without being judged in front of others.</li><li>Every choice is something a loving parent might really do. The feedback explains the effect, not the parent's character.</li><li>It draws on the theme of open communication and emotional connection in my parent curriculum, Kwa Ground na Wazazi.</li></ul></div>
+        <div class="blk"><h4>The psychology</h4><p>Teens open up when they feel heard. Reflecting a feeling back ("that sounds lonely") keeps the conversation going. Quick fixes tend to end it.</p><span class="tag">Scenario-based learning</span><span class="tag">Adult learning</span><span class="tag">Consequence feedback</span></div>
+      </aside>
+    </div>
+
+    <!-- TEACHERS -->
+    <div class="lesson" id="ls-teachers" role="tabpanel" aria-labelledby="tab-teachers" hidden>
+      <div class="play teachers">
+        <div class="meta"><span>Notice, then refer · sorting task</span><span>Your role: notice, listen, refer</span></div>
+        <h3>Which students need a check-in?</h3>
+        <p class="scene" style="font-size:17px">Tap every card that worries you, then check your answers.</p>
+        <div class="cards" id="tCards"></div>
+        <div id="tFb"></div>
+        <div class="next" id="tNext"><button class="btn" type="button" id="tCheck">Check my answers</button></div>
+      </div>
+      <aside class="notes" aria-label="Designer's notes: Notice, then refer">
+        <h3 style="margin-bottom:6px">Designer's notes</h3>
+        <div class="blk"><h4>Objective</h4><p>A teacher tells typical classroom behaviour apart from warning signs that need a check-in, or an urgent referral the same day.</p></div>
+        <div class="blk"><h4>Strategy</h4><ul><li>A sorting task builds discrimination: learners practise with examples, not definitions.</li><li>Every card gets its own feedback, including the ones they got right, so they learn the why.</li><li>The teacher's role is kept small and clear: notice, listen, refer. Not diagnose.</li></ul></div>
+        <div class="blk"><h4>The psychology</h4><p>A change from how a student usually is matters more than any single behaviour. Some signs, such as giving belongings away or unexplained injuries, need action the same day.</p><span class="tag">Concept attainment</span><span class="tag">Safeguarding</span><span class="tag">Job aid</span></div>
+      </aside>
+    </div>
+    <p class="honest">These are sample activities I wrote for this portfolio to show how I design. They follow the style of my school and parent sessions but are not taken from them.</p>
+  </div>
+</section>
+
+<section id="chatcare" class="cc band">
+  <div class="glow a"></div>
+  <div class="wrap">
+    <div>
+      <span class="kicker">03 · The product I'm building</span>
+      <h2>Kujali ChatCare. <span>Support that speaks like a teen.</span></h2>
+      <p class="lede" style="margin-top:22px">Teens don't book therapy. They text. ChatCare is a 24/7 support companion on WhatsApp and the web, in English, Kiswahili and Sheng, with a psychologist behind every conversation. Every reply is also a tiny lesson: naming a feeling, breathing, asking for help.</p>
+      <div class="tri" aria-live="polite">
+        <div class="g" id="tG"><b>Green</b><span>Coping skills and check-ins</span></div>
+        <div class="a" id="tA"><b>Amber</b><span>Psychologist follows up</span></div>
+        <div class="r" id="tR"><b>Red</b><span>Escalate to a trusted adult</span></div>
+      </div>
+      <h4 style="margin-bottom:14px;color:#fff">Build log</h4>
+      <ol class="road">
+        <li class="done"><i>✓</i><div><strong>Learner research</strong><span>Focus groups with 100 parents shaped what ChatCare says and when it escalates</span></div></li>
+        <li class="done"><i>✓</i><div><strong>Demand</strong><span>89 teens on the pilot waitlist</span></div></li>
+        <li class="now"><i>●</i><div><strong>Building now</strong><span>Web app and backend, with ASU Venture Devils and the DOHE Accelerator</span></div></li>
+        <li><i>4</i><div><strong>Adolescent pilot</strong><span>December 2026</span></div></li>
+      </ol>
+      <div class="roles"><span>My roles: product lead</span><span>conversation designer</span><span>clinical safety lead</span></div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="screen">
+          <div class="bar"><i>K</i><div><b>Kujali ChatCare</b><small>Online, here for you</small></div></div>
+          <div class="lang" role="group" aria-label="Language">
+            <button data-l="en" aria-pressed="true">English</button>
+            <button data-l="sw" aria-pressed="false">Kiswahili</button>
+            <button data-l="sh" aria-pressed="false">Sheng</button>
+          </div>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <div class="picks" id="picks"></div>
+        </div>
+      </div>
+      <p class="note">Tap a message to try it. This is an illustrative demo with sample messages written for this page, not real conversations.</p>
+    </div>
+  </div>
+</section>
+
+<section id="jollof" class="jol band">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker">04 · Course case study</span>
+      <h2>Jollof 101. <span>How I build a course.</span></h2>
+      <p class="lede" style="margin-top:22px">A self-paced online module for ASU's LDT 502, built by Design Team A1 (five of us). Learners explore West African food, discover where Jollof comes from, then cook a Nigerian-style Jollof rice themselves.</p>
+      <ul class="why">
+        <li><b>1</b><div><strong>It ends in real performance, not a quiz.</strong>The goal: cook the dish to clear food-safety, doneness, texture and flavour criteria.</div></li>
+        <li><b>2</b><div><strong>Every page has the same rhythm.</strong>Orient, learn, observe, self-check, remember. Learners always know where they are.</div></li>
+        <li><b>3</b><div><strong>Built for everyone.</strong>UDL and WCAG 2.1 AA: keyboard access, captions with a text alternative, feedback in words not just colour, a printable kitchen checklist.</div></li>
+        <li><b>4</b><div><strong>Why a cooking course?</strong>It's the same skeleton I'll use for mental health: a real-world goal, small chunks, practice, feedback.</div></li>
+      </ul>
+      <a class="btn" href="https://njokiberyl.github.io/jollof101/" target="_blank" rel="noopener">Take the full course ↗</a>
+    </div>
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><span>njokiberyl.github.io/jollof101</span></div>
+      <div class="jbody">
+        <div class="jhero">
+          <small>LDT 502 · Instructional module</small>
+          <strong>JOLLOF 101</strong>
+          <span style="font-weight:600">A West African Culinary Learning Experience</span>
+          <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 50 Q100 140 180 50Z" fill="#fdf6ec"/><ellipse cx="100" cy="52" rx="80" ry="16" fill="#d9381f"/><g fill="#d8f20c"><circle cx="70" cy="48" r="5"/><circle cx="110" cy="44" r="5"/><circle cx="140" cy="50" r="5"/></g><g fill="#0e6f6a"><circle cx="90" cy="54" r="5"/><circle cx="125" cy="56" r="5"/></g></svg>
+        </div>
+        <div class="jmap">
+          <div><b>01 EXPLORE</b><em>West African cuisine</em>6 short pages</div>
+          <div><b>02 DISCOVER</b><em>Jollof traditions</em>8 short pages</div>
+          <div><b>03 PREPARE</b><em>Nigerian Jollof rice</em>10 short pages</div>
+        </div>
+        <div class="pattern" aria-label="Page pattern"><span>Orient</span>→<span>Learn</span>→<span>Watch</span>→<span>Self-check</span>→<span>Remember</span></div>
+        <div class="check">
+          <h4>Self-check · from page 2.5</h4>
+          <p>Two neighbours in the same town cook Jollof differently. One makes it spicier; the other always uses a seasoning from her grandmother's recipe. Which level of variation is this?</p>
+          <div class="opts" id="jOpts">
+            <button class="opt" type="button" data-ok="0">Country</button>
+            <button class="opt" type="button" data-ok="1">Household</button>
+            <button class="opt" type="button" data-ok="0">Historical origin</button>
+          </div>
+          <div id="jFb"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="wrap credit">Design Team A1: Beryl Mungai, Keila Richardson, Mehejabin Mostary, Stephanie Montgomery and Ibalo Patricia Joyce. The self-check above is from the course.</p>
+</section>
+
+<section class="lens band" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">05 · How I design</span>
+    <h2>Two lenses. One learner.</h2>
+    <div class="rows">
+      <div class="row"><div class="ps"><small>The psychologist knows</small>Children learn emotional skills by practising them, not by hearing a lecture.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Every lesson has a practice activity and a check that proves the skill.</div></div>
+      <div class="row"><div class="ps"><small>The psychologist knows</small>Shame stops people asking for help.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Feedback that never humiliates, and private ways to respond.</div></div>
+      <div class="row"><div class="ps"><small>The psychologist knows</small>Feelings live in the language you grew up in. Teens text in Sheng.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Content in English, Kiswahili and Sheng, tested with real learners.</div></div>
+      <div class="row"><div class="ps"><small>The psychologist knows</small>Some content can bring up real distress in a child.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Safeguarding into the design itself: triage, referral routes and a trusted adult.</div></div>
+    </div>
+    <div class="skills">
+      <span>Backward design &amp; measurable objectives</span>
+      <span>ADDIE</span>
+      <span>Assessment aligned to outcomes</span>
+      <span>Branching scenarios</span>
+      <span>UDL &amp; WCAG 2.1 AA</span>
+      <span>Conversational &amp; AI learning design</span>
+      <span>Curriculum for children, parents &amp; teachers</span>
+      <span>Trauma-informed, safeguarding-first content</span>
+      <span>Learner research: focus groups &amp; pilots</span>
+      <span>Facilitation &amp; trainer coaching</span>
+      <span>Monitoring &amp; evaluation</span>
+      <span>English · Kiswahili · Sheng</span>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="band story-head" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">06 · My story</span>
     <h2>From therapy rooms to learning design.</h2>
     <p class="lede" style="margin-top:20px">I grew up knowing what isolation and bullying feel like. That's the root of everything I build. Scroll through how it turned into a career.</p>
   </div>
@@ -364,7 +753,7 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
   <article class="panel p4">
     <div class="txt">
       <span class="yr">2026 →</span>
-      <h3>Now I'm learning to design how people learn.</h3>
+      <h3>Now I design how people learn, and build the tools.</h3>
       <p>Good psychology isn't enough on its own. It has to be learnable. I'm doing an M.Ed. in Learning Design &amp; Technologies at ASU and building Kujali ChatCare with ASU Venture Devils and the DOHE Accelerator. Next, I want to learn from a team that designs learning for a living.</p>
     </div>
     <div class="pic"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -380,200 +769,48 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
   </article>
 </div>
 
-<section id="gap" class="gap band">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="top">
-      <h2>There's a gap. I want to close it.</h2>
-      <p class="lede">Children, parents and teachers in Kenya are asked to look after young people's mental health with almost no learning material made for them: little of it is age-appropriate, in Kiswahili or Sheng, or designed so people practise a skill rather than just hear about it. A psychologist who can design learning can change that.</p>
-    </div>
-    <div class="aud">
-      <article>
-        <div class="ic" style="background:var(--blue)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
-        <h3>Children &amp; teens</h3>
-        <blockquote>"What am I feeling, and who can I tell?"</blockquote>
-        <ul>
-          <li>Kujali Intervention: 8 school sessions on mental health and drug-use prevention</li>
-          <li>Storybooks for ages 3–6 and 6–12, and teen comics, in English and Kiswahili</li>
-          <li>Kujali ChatCare, in the languages teens actually text in</li>
-        </ul>
-      </article>
-      <article>
-        <div class="ic" style="background:var(--coral)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1a0d08" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 21v-1a6 6 0 0 1 12 0v1M14 21v-1a4 4 0 0 1 7 -2.5"/></svg></div>
-        <h3>Parents</h3>
-        <blockquote>"How do I even start this conversation?"</blockquote>
-        <ul>
-          <li>Kwa Ground na Wazazi, a 4-session parent curriculum</li>
-          <li>Focus groups with 100 parents that shaped ChatCare</li>
-        </ul>
-      </article>
-      <article>
-        <div class="ic" style="background:var(--lime)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h6"/></svg></div>
-        <h3>Teachers</h3>
-        <blockquote>"I see a struggling student. What now?"</blockquote>
-        <ul>
-          <li>Parent and teacher sessions in every Kujali rollout</li>
-          <li>Kwa Ground Shuleni, a service six schools pay to run</li>
-          <li>Trained, supervised facilitators in classrooms</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="chatcare" class="cc band">
-  <div class="glow a"></div>
-  <div class="wrap">
-    <div>
-      <span class="chip"><i></i>What we're building</span>
-      <h2 style="margin-top:22px">Kujali ChatCare. <span>Support that speaks like a teen.</span></h2>
-      <p class="lede" style="margin-top:22px">A 24/7 support companion on WhatsApp and the web, in English, Kiswahili and Sheng, with a psychologist behind every conversation. Every reply is also a tiny lesson: naming a feeling, breathing, asking for help.</p>
-      <div class="tri" aria-live="polite">
-        <div class="g" id="tG"><b>Green</b><span>Coping skills and check-ins</span></div>
-        <div class="a" id="tA"><b>Amber</b><span>Psychologist follows up</span></div>
-        <div class="r" id="tR"><b>Red</b><span>Escalate to a trusted adult</span></div>
-      </div>
-      <ul class="steps">
-        <li><strong>Teen reaches out</strong>Any hour, in their own words and language</li>
-        <li><strong>ChatCare responds</strong>With empathy and one small, practised skill</li>
-        <li><strong>A psychologist reviews</strong>Every conversation within 24 hours</li>
-        <li><strong>Triage acts</strong>Crisis signs go to a trusted adult straight away</li>
-      </ul>
-      <div class="status">
-        <span><b>100</b> parents in focus groups</span>
-        <span><b>89</b> teens on the pilot waitlist</span>
-        <span><b>Dec 2026</b> adolescent pilot</span>
-      </div>
-    </div>
-    <div>
-      <div class="phone">
-        <div class="screen">
-          <div class="bar"><i>K</i><div><b>Kujali ChatCare</b><small>Online, here for you</small></div></div>
-          <div class="lang" role="group" aria-label="Language">
-            <button id="lEn" data-l="en" aria-pressed="true">English</button>
-            <button id="lSw" data-l="sw" aria-pressed="false">Kiswahili</button>
-            <button id="lSh" data-l="sh" aria-pressed="false">Sheng</button>
-          </div>
-          <div class="msgs" id="msgs" aria-live="polite"></div>
-          <div class="picks" id="picks"></div>
-        </div>
-      </div>
-      <p class="note">Tap a message to try it. This is an illustrative demo with sample messages written for this page, not real conversations.</p>
-    </div>
-  </div>
-</section>
-
-<section id="work" class="work band">
-  <div class="wrap">
-    <div class="top">
-      <h2>Selected work.</h2>
-      <p class="lede">From a West African cooking course at ASU to a national school program: I start from what the learner must be able to do, then build the practice and the check that proves it.</p>
-    </div>
+    <span class="kicker">07 · More work</span>
+    <h2>Curricula in the real world.</h2>
     <div class="bento">
-      <article class="tile t1">
-        <div class="art"><svg viewBox="0 0 800 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="800" height="280" fill="#f2583a"/>
-          <circle cx="620" cy="60" r="120" fill="#ff8a6c"/>
-          <ellipse cx="400" cy="250" rx="240" ry="26" fill="#b8452a" opacity=".5"/>
-          <path d="M190 140 Q400 320 610 140Z" fill="#fdf6ec"/>
-          <ellipse cx="400" cy="142" rx="210" ry="36" fill="#d9381f"/>
-          <g fill="#d8f20c"><circle cx="320" cy="134" r="8"/><circle cx="380" cy="126" r="8"/><circle cx="450" cy="138" r="8"/><circle cx="500" cy="128" r="8"/></g>
-          <g fill="#0e6f6a"><circle cx="350" cy="146" r="8"/><circle cx="420" cy="150" r="8"/><circle cx="530" cy="144" r="7"/><circle cx="290" cy="146" r="7"/></g>
-          <path d="M330 90 q12 -22 0 -44 M400 84 q12 -22 0 -44 M470 90 q12 -22 0 -44" stroke="#fdf6ec" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
-        </svg></div>
-        <div class="body">
-          <span class="meta">ASU · LDT 502 Design &amp; Development of Instruction · team project</span>
-          <h3>Jollof 101: a West African culinary learning experience</h3>
-          <ul>
-            <li>Self-paced web module in three sections: Explore, Discover, Prepare</li>
-            <li>Measurable objectives (e.g. classify examples with 80% accuracy) tied to matching assessments</li>
-            <li>Knowledge checks, progress tracking, chunked lessons, key takeaways and an accessibility page</li>
-          </ul>
-          <a class="go" href="https://njokiberyl.github.io/jollof101/">Open the live course →</a>
-        </div>
-      </article>
       <article class="tile t2">
-        <div class="art"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="220" fill="#2a5fd0"/>
-          <g><rect x="40" y="70" width="60" height="80" rx="14" fill="#d8f20c"/><rect x="115" y="70" width="60" height="80" rx="14" fill="#ff6b4a"/><rect x="190" y="70" width="60" height="80" rx="14" fill="#fdf6ec"/><rect x="265" y="70" width="60" height="80" rx="14" fill="#9b3f7a"/></g>
-          <path d="M340 90 l22 20 -22 20" stroke="#d8f20c" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg></div>
-        <div class="body">
-          <span class="meta">New Beginnings Kwa Ground · 2022 – today</span>
-          <h3>Kujali Intervention</h3>
-          <ul>
-            <li>4-week pilot grown into 8 student + 4 parent and teacher sessions</li>
-            <li>Evaluated with Aga Khan University and USIU</li>
-            <li>12 facilitators, 7 schools</li>
-          </ul>
-          <a class="go" href="https://newbeginningskwaground.org">Visit NBKG →</a>
-        </div>
+        <span class="meta">New Beginnings Kwa Ground · 2022 – today</span>
+        <h3>Kujali Intervention</h3>
+        <ul>
+          <li>A 4-week pilot grown into 8 student sessions plus 4 for parents and teachers</li>
+          <li>Evaluated with Aga Khan University and USIU</li>
+          <li>12 facilitators, 7 schools</li>
+        </ul>
+        <a class="go" href="https://newbeginningskwaground.org" target="_blank" rel="noopener">Visit NBKG ↗</a>
       </article>
       <article class="tile t3">
-        <div class="art"><svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="600" height="220" fill="#ffd9cf"/>
-          <circle cx="210" cy="100" r="34" fill="#7a4a32"/>
-          <path d="M150 220 v-50 q0 -36 60 -36 q60 0 60 36 v50z" fill="#9b3f7a"/>
-          <circle cx="390" cy="118" r="26" fill="#8a5638"/>
-          <path d="M346 220 v-38 q0 -28 44 -28 q44 0 44 28 v38z" fill="#2f6fe8"/>
-          <path d="M255 40 h80 a14 14 0 0 1 14 14 v24 a14 14 0 0 1 -14 14 h-48 l-18 16 v-16 h-14 a14 14 0 0 1 -14 -14 v-24 a14 14 0 0 1 14 -14z" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
-          <circle cx="275" cy="66" r="6" fill="#ff6b4a"/><circle cx="295" cy="66" r="6" fill="#ff6b4a"/><circle cx="315" cy="66" r="6" fill="#ff6b4a"/>
-        </svg></div>
-        <div class="body">
-          <span class="meta">Parent curriculum · English &amp; Kiswahili</span>
-          <h3>Kwa Ground na Wazazi</h3>
-          <ul>
-            <li>Understanding today's teen: a reality check</li>
-            <li>Open communication and emotional connection</li>
-            <li>Navigating sexuality and safe choices</li>
-            <li>The family as a system of support</li>
-          </ul>
-          <span class="go muted">Session plans on request</span>
-        </div>
+        <span class="meta">Parent curriculum · English &amp; Kiswahili</span>
+        <h3>Kwa Ground na Wazazi</h3>
+        <ul>
+          <li>Understanding today's teen: a reality check</li>
+          <li>Open communication and emotional connection</li>
+          <li>Navigating sexuality and safe choices</li>
+          <li>The family as a system of support</li>
+        </ul>
+        <span class="go muted">Session plans on request</span>
       </article>
       <article class="tile t4">
-        <div class="art"><svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="600" height="220" fill="#c4dc0a"/>
-          <g transform="translate(160 30)">
-            <path d="M0 10 Q70 -4 140 14 V160 Q70 142 0 154Z" fill="#ff6b4a"/>
-            <path d="M140 14 Q210 -4 280 10 V154 Q210 142 140 160Z" fill="#d9381f"/>
-            <path d="M12 20 Q70 8 132 24 V148 Q70 134 12 142Z" fill="#fdf6ec"/>
-            <path d="M148 24 Q210 8 268 20 V142 Q210 134 148 148Z" fill="#fff3e0"/>
-            <circle cx="70" cy="60" r="20" fill="#d8f20c" stroke="#0b0b10" stroke-width="2"/>
-            <path d="M30 116 Q70 84 116 112" stroke="#0e6f6a" stroke-width="8" fill="none" stroke-linecap="round"/>
-            <circle cx="200" cy="66" r="15" fill="#8a5638"/>
-            <path d="M180 124 V98 Q180 86 200 86 Q220 86 220 98 V124Z" fill="#2f6fe8"/>
-          </g>
-        </svg></div>
-        <div class="body">
-          <span class="meta">Children's media · part-funded by the Government of Kenya</span>
-          <h3>Storybooks &amp; teen comics</h3>
-          <ul>
-            <li>Storybooks for ages 3–6 and 6–12 that teach children to name and share feelings</li>
-            <li>Teen comics on stress, peer pressure and substances, in English and Kiswahili</li>
-          </ul>
-          <span class="go muted">In production</span>
-        </div>
+        <span class="meta">Children's media · part-funded by the Government of Kenya</span>
+        <h3>Storybooks &amp; teen comics</h3>
+        <ul>
+          <li>Storybooks for ages 3–6 and 6–12 that teach children to name and share feelings</li>
+          <li>Teen comics on stress, peer pressure and substances, in English and Kiswahili</li>
+        </ul>
+        <span class="go muted">In production</span>
       </article>
-    </div>
-
-    <h3 style="margin-top:56px">What I bring to a learning design team</h3>
-    <div class="skills">
-      <span>Backward design &amp; measurable objectives</span>
-      <span>ADDIE &amp; instructional design models</span>
-      <span>Assessment aligned to outcomes</span>
-      <span>Curriculum for children, parents &amp; teachers</span>
-      <span>Trauma-informed, safeguarding-first content</span>
-      <span>English · Kiswahili · Sheng · some Spanish</span>
-      <span>Facilitation &amp; trainer coaching</span>
-      <span>Monitoring, evaluation &amp; research ethics</span>
-      <span>Conversational &amp; AI learning design</span>
-      <span>Learner research: focus groups &amp; pilots</span>
     </div>
   </div>
 </section>
 
 <section id="impact" class="impact band">
   <div class="wrap">
+    <span class="kicker" style="color:var(--lime)">08 · Impact</span>
     <h2>10,100+ people reached <span>by work I designed.</span></h2>
     <div class="nums">
       <div><b>7,500+</b><span>students through the Kujali Intervention</span></div>
@@ -594,26 +831,26 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
   <div class="wrap">
     <h2>Featured &amp; recognised.</h2>
     <div class="press">
-      <a href="https://africa.com/aspire-institute/beryl-mungai-alp-23-breaks-down-mental-health-stigma">
+      <a href="https://africa.com/aspire-institute/beryl-mungai-alp-23-breaks-down-mental-health-stigma" target="_blank" rel="noopener">
         <small>Africa.com × Aspire Institute</small>
         <strong>Beryl Mungai (ALP '23) breaks down mental health stigma</strong>
-        <em>Read the feature →</em>
+        <em>Read the feature ↗</em>
       </a>
-      <a href="https://www.aspireleaders.org/?p=4238">
+      <a href="https://www.aspireleaders.org/?p=4238" target="_blank" rel="noopener">
         <small>Aspire Institute</small>
         <strong>Aspire Leaders feature on New Beginnings Kwa Ground</strong>
-        <em>Read the feature →</em>
+        <em>Read the feature ↗</em>
       </a>
     </div>
     <ul class="awards">
+      <li><span>ASU Venture Devils, Kujali ChatCare</span><em>2026</em></li>
+      <li><span>DOHE Accelerator, one-year program</span><em>2026</em></li>
       <li><span>Mountaintop International Fellow, 1 of 20 from 17,000+</span><em>2025</em></li>
       <li><span>Aspire Institute Community Action Award</span><em>2025</em></li>
       <li><span>Aspire Institute Social Impact Seed Funding</span><em>2024</em></li>
       <li><span>Aspire Leaders Program</span><em>2023</em></li>
       <li><span>President's Peace Building Award</span><em>2022</em></li>
       <li><span>Young African Leaders Initiative (YALI) Fellow</span><em>2020</em></li>
-      <li><span>ASU Venture Devils, Kujali ChatCare</span><em>2026</em></li>
-      <li><span>DOHE Accelerator, one-year program</span><em>2026</em></li>
     </ul>
   </div>
 </section>
@@ -631,6 +868,11 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
           <li>EdTech &amp; AI-supported learning</li>
           <li>Multilingual design for African learners</li>
         </ul>
+        <div class="cert" aria-live="polite">
+          <h4>Your Module 0 progress</h4>
+          <p id="certP">You haven't tried an activity yet. Start with the <a href="#lab">learning lab</a>.</p>
+          <div class="badges" id="certB"></div>
+        </div>
       </div>
       <div class="mailbox">
         <h3>Say hello</h3>
@@ -651,91 +893,270 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
 
 <script>
 {
-  const T = {
-    en: {
-      hi: "Hi, I'm Kujali. What's on your mind today?",
-      opts: [
-        ["I'm really stressed about exams", "That sounds heavy. Stress before exams is very common. Want to try a 1-minute breathing exercise? Breathe in for 4, hold for 4, out for 6.", "g"],
-        ["I feel like nobody at school likes me", "I'm sorry you're feeling alone. You matter. Is there one person, at school or at home, you feel a bit safe with? A psychologist from our team will also check in with you.", "a"],
-        ["I don't want to be here anymore", "Thank you for telling me. You don't have to carry this alone. I'm connecting you with a psychologist and a trusted adult right now. If you are in danger, please call Childline Kenya on 116.", "r"]
-      ]
-    },
-    sw: {
-      hi: "Habari, mimi ni Kujali. Unajisikiaje leo?",
-      opts: [
-        ["Nina wasiwasi mwingi kuhusu mitihani", "Pole, hiyo ni hali ngumu. Wanafunzi wengi huhisi hivyo. Tujaribu kupumua pamoja? Vuta pumzi hesabu nne, shikilia nne, toa sita.", "g"],
-        ["Nahisi hakuna anayenipenda shuleni", "Pole sana kwa kujisikia peke yako. Wewe ni muhimu. Kuna mtu mmoja unayemwamini? Mwanasaikolojia wetu pia atawasiliana nawe.", "a"],
-        ["Sitaki kuendelea kuishi", "Asante kwa kuniambia. Huko peke yako. Ninakuunganisha na mwanasaikolojia na mtu mzima unayemwamini sasa hivi. Ukiwa hatarini, piga Childline Kenya 116.", "r"]
-      ]
-    },
-    sh: {
-      hi: "Niaje! Ni Kujali hapa. Uko aje leo?",
-      opts: [
-        ["Niko stressed sana na exams", "Pole, hiyo ni heavy. Si wewe pekee. Tujaribu kubreathe pamoja? Inhale nne, hold nne, exhale sita.", "g"],
-        ["Nahisi kama hakuna mtu ananipenda shule", "Pole sana. Wewe ni wa maana. Kuna mtu mmoja uko comfy naye? Psychologist wetu pia atakucheki.", "a"],
-        ["Sitaki kuwa hapa tena", "Asante kwa kunishow. Hauko peke yako. Nakuconnect na psychologist na mtu mzima unaamini sasa hivi. Kama uko hatarini, piga Childline Kenya 116.", "r"]
-      ]
-    }
-  };
-  const msgs = document.getElementById('msgs');
-  const picks = document.getElementById('picks');
-  const tri = { g: document.getElementById('tG'), a: document.getElementById('tA'), r: document.getElementById('tR') };
-  const sysNote = { g: "Green · routine psychologist review", a: "Amber · psychologist follow-up within 24h", r: "Red · crisis escalation started" };
+  const $ = id => document.getElementById(id);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lang = 'en', busy = false, timer = 0;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-  const add = (text, cls) => {
-    const d = document.createElement('div');
-    d.className = 'm ' + cls;
-    d.textContent = text;
-    msgs.appendChild(d);
-    msgs.scrollTop = msgs.scrollHeight;
-    return d;
+  /* ---------- progress bar ---------- */
+  const bar = $('progBar');
+  const onScroll = () => { const h = document.documentElement; bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- badges ---------- */
+  const BADGES = { feel: 'Feelings detective', talk: 'The slammed door', signs: 'Notice, then refer', chat: 'Chat with Kujali', jollof: 'Jollof 101 self-check' };
+  const earned = new Set();
+  let toastT = 0;
+  const renderBadges = () => {
+    const n = earned.size;
+    document.querySelectorAll('#tray i').forEach((d, i) => d.classList.toggle('on', i < n));
+    $('trayN').textContent = n + '/5';
+    $('tray').setAttribute('aria-label', 'Activities tried: ' + n + ' of 5');
+    $('ringN').textContent = n + '/5';
+    $('ringArc').style.strokeDashoffset = 169.6 * (1 - n / 5);
+    document.querySelectorAll('#modList li').forEach(li => {
+      const on = earned.has(li.dataset.k);
+      li.classList.toggle('done', on);
+      li.querySelector('i').textContent = on ? '✓' : li.querySelector('i').dataset.n || li.querySelector('i').textContent;
+    });
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('done', earned.has(b.dataset.k)));
+    const cb = $('certB'); cb.innerHTML = '';
+    Object.entries(BADGES).forEach(([k, name]) => cb.appendChild(el('span', earned.has(k) ? 'on' : '', (earned.has(k) ? '✓ ' : '') + name)));
+    $('certP').innerHTML = n === 0 ? 'You haven\'t tried an activity yet. Start with the <a href="#lab">learning lab</a>.'
+      : n < 5 ? 'You\'ve tried ' + n + ' of 5 activities. Thank you for learning with me.'
+      : 'All 5 done. You\'ve now seen how I design for children, parents, teachers, teens and adult learners. Let\'s talk.';
   };
-  const setTri = k => Object.entries(tri).forEach(([key, el]) => el.classList.toggle('on', key === k));
+  document.querySelectorAll('#modList li i').forEach(i => i.dataset.n = i.textContent);
+  const award = k => {
+    if (earned.has(k)) return;
+    earned.add(k);
+    renderBadges();
+    $('toastT').textContent = 'Badge earned: ' + BADGES[k] + ' (' + earned.size + '/5)';
+    const t = $('toast'); t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800);
+  };
+  renderBadges();
 
-  const reset = () => {
-    clearTimeout(timer);
-    busy = false;
-    msgs.innerHTML = '';
-    setTri(null);
-    add(T[lang].hi, 'bot');
-    picks.innerHTML = '';
-    T[lang].opts.forEach(([q, a, level]) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = q;
+  /* ---------- gap pathway ---------- */
+  const PATH = {
+    child: [
+      ['A tight chest before school feels like being sick, not like worry.', 'Teach children to notice feelings in their bodies, through play and stories.'],
+      ['Without words like "anxious" or "lonely", a child says "I\'m fine", or acts out.', 'Storybooks that give children aged 3 to 12 the words for feelings.'],
+      ['They think they\'re the only one, or that something is wrong with them.', 'Stories and comics where characters feel exactly what they feel.'],
+      ['They don\'t know which adult at school is safe to tell.', 'Lessons that end with a plan: "the person I can tell is…"'],
+      ['Fear of being laughed at, punished or not believed.', 'Kujali ChatCare: private support in their own language, at any hour.']
+    ],
+    parent: [
+      ['Withdrawal and anger look like "teen attitude".', 'Parent sessions on what\'s typical for teens and what isn\'t.'],
+      ['Many parents grew up with no words for mental health. "Stress" or "laziness" is all there is.', 'Plain language, in English and Kiswahili, that parents can use at home.'],
+      ['Fear that a diagnosis means "madness", or shame for the family.', 'Sessions that treat mental health as health, like any other.'],
+      ['A pastor, a doctor or a counsellor? They don\'t know where to start.', 'Clear next steps and who to call, written into the course.'],
+      ['Worry about what the neighbours or church will say.', 'Group sessions where parents hear others share the same fears.']
+    ],
+    teacher: [
+      ['In a full classroom, a quiet student is easy to miss.', 'Training on the signs that matter: changes from how a student usually is.'],
+      ['Distress gets labelled as indiscipline.', 'Practice that reframes behaviour as communication.'],
+      ['Teachers aren\'t sure it\'s their role.', 'A small, clear role: notice, listen, refer. Not diagnose.'],
+      ['There\'s no referral route in the school.', 'A simple referral plan every teacher can follow.'],
+      ['Students don\'t trust that it will stay private.', 'Confidentiality basics built into teacher training.']
+    ]
+  };
+  const BROKEN = { child: 1, parent: 2, teacher: 1 };
+  let who = 'child', step = 0;
+  const stones = [...document.querySelectorAll('.stone')];
+  const drawPath = () => {
+    stones.forEach((s, i) => { s.setAttribute('aria-pressed', i === step); s.classList.toggle('broken', i === BROKEN[who] && i !== step); });
+    $('rBad').textContent = PATH[who][step][0];
+    $('rGood').textContent = PATH[who][step][1];
+  };
+  stones.forEach(s => s.addEventListener('click', () => { step = +s.dataset.s; drawPath(); }));
+  document.querySelectorAll('.who button').forEach(b => b.addEventListener('click', () => {
+    who = b.dataset.w;
+    document.querySelectorAll('.who button').forEach(x => x.setAttribute('aria-selected', x === b));
+    drawPath();
+  }));
+  drawPath();
+
+  /* ---------- lab tabs ---------- */
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  const openTab = id => {
+    tabs.forEach(t => { const on = t.id === 'tab-' + id; t.setAttribute('aria-selected', on); $(t.getAttribute('aria-controls')).hidden = !on; });
+  };
+  tabs.forEach(t => t.addEventListener('click', () => openTab(t.id.slice(4))));
+  document.querySelectorAll('#modList a[data-tab]').forEach(a => a.addEventListener('click', () => openTab(a.dataset.tab)));
+
+  const fb = (box, title, text) => { box.innerHTML = ''; const d = el('div', 'fb'); d.appendChild(el('strong', '', title)); d.appendChild(document.createTextNode(text)); box.appendChild(d); };
+
+  /* ---------- kids: feelings detective ---------- */
+  const KIDS = [
+    { s: 'Wanjiru\'s best friend sat with someone else at lunch and didn\'t save her a seat.', o: ['Left out', 'Sad', 'Angry', 'Happy'], bad: 'Happy',
+      good: 'Yes, and she could feel more than one at once. Left out and a little angry can both be true. Naming them is the first step to feeling better.',
+      redo: 'Hmm, maybe! But most of us would feel something harder here. Look at what happened again. Try another one?' },
+    { s: 'Otieno has a big maths test tomorrow. His tummy feels funny and he can\'t fall asleep.', o: ['Worried', 'Excited', 'Bored', 'Tired'], bad: 'Bored',
+      good: 'Good detective work. Worry often shows up in our bodies first: a funny tummy, a fast heart, trouble sleeping. Your body can be a clue.',
+      redo: 'Look at the clues: a funny tummy and no sleep. Bored doesn\'t usually feel like that. Try another one?' },
+    { s: 'Amina told her teacher that some classmates were teasing her. The teacher listened and helped.', o: ['Relieved', 'Safe', 'Scared', 'Proud'], bad: null,
+      good: 'All of these could be true! Telling a trusted adult takes courage, and feelings can change once someone helps. Who could you tell?', redo: '' }
+  ];
+  let kStep = 0;
+  const drawKids = () => {
+    const r = KIDS[kStep];
+    $('kScene').textContent = r.s;
+    $('kFb').innerHTML = ''; $('kNext').innerHTML = '';
+    $('kTitle').textContent = kStep === 2 ? 'How might she feel now?' : 'How might they feel?';
+    document.querySelectorAll('#kDots i').forEach((d, i) => d.classList.toggle('on', i <= kStep));
+    const box = $('kOpts'); box.innerHTML = '';
+    r.o.forEach(f => {
+      const b = el('button', 'opt', f); b.type = 'button';
       b.addEventListener('click', () => {
-        if (busy) return;
-        busy = true;
+        box.querySelectorAll('.opt').forEach(x => x.classList.toggle('picked', x === b));
+        const ok = f !== r.bad;
+        fb($('kFb'), ok ? '✓ ' + f + '. ' : '↺ Not quite. ', ok ? r.good : r.redo);
+        $('kNext').innerHTML = '';
+        if (!ok) return;
+        if (kStep < KIDS.length - 1) {
+          const n = el('button', 'btn', 'Next story →'); n.type = 'button';
+          n.addEventListener('click', () => { kStep++; drawKids(); });
+          $('kNext').appendChild(n);
+        } else {
+          award('feel');
+          const n = el('button', 'btn ghost', 'Play again'); n.type = 'button';
+          n.addEventListener('click', () => { kStep = 0; drawKids(); });
+          $('kNext').appendChild(el('span', '', 'Lesson complete. ')); $('kNext').appendChild(n);
+        }
+      });
+      box.appendChild(b);
+    });
+  };
+  drawKids();
+
+  /* ---------- parents: branching scenario ---------- */
+  const P = {
+    start: { s: 'Your 14-year-old gets home, says nothing, and slams their bedroom door.', step: 1, o: [
+      ['Knock hard: "We don\'t slam doors in this house!"', 'end', 'The door stays shut.', 'Your teen hears: "my feelings are a problem." Rules matter, but connection first makes rules easier to keep.'],
+      ['Give them a little time, then knock: "Rough day? I made tea."', 'two', 'They let you in.', 'You gave space, then showed up. That tells a teen you\'re safe to talk to.'],
+      ['Leave it. Teens are moody.', 'end', 'Maybe it\'s just a bad day.', 'But if it keeps happening, withdrawal is worth noticing. A gentle check-in costs very little.']
+    ]},
+    two: { s: 'Sitting on the bed, they finally say: "Everyone at school hates me."', step: 2, o: [
+      ['"Don\'t be silly, that\'s not true."', 'end', 'They go quiet again.', 'Reassuring too fast can feel like not being heard. Try reflecting the feeling first.'],
+      ['"That sounds really lonely. What happened?"', 'win', 'They start to tell you.', 'You named the feeling and asked an open question. That\'s the heart of open communication.'],
+      ['"Just ignore them and focus on your studies."', 'end', '"You don\'t get it."', 'Advice before listening often ends the conversation. Listen first; problem-solve together later.']
+    ]}
+  };
+  const drawParents = key => {
+    const node = P[key];
+    $('pScene').textContent = node.s;
+    $('pStep').textContent = 'Step ' + node.step + ' of 2';
+    $('pFb').innerHTML = ''; $('pNext').innerHTML = '';
+    const box = $('pOpts'); box.innerHTML = '';
+    node.o.forEach(([label, to, head, text]) => {
+      const b = el('button', 'opt', label); b.type = 'button';
+      b.addEventListener('click', () => {
+        box.querySelectorAll('.opt').forEach(x => { x.classList.toggle('picked', x === b); x.disabled = true; });
+        fb($('pFb'), head, ' ' + text);
+        const nx = $('pNext');
+        if (to === 'two') { const n = el('button', 'btn', 'Continue →'); n.type = 'button'; n.addEventListener('click', () => drawParents('two')); nx.appendChild(n); }
+        else {
+          if (to === 'win') { award('talk'); nx.appendChild(el('span', '', 'Scenario complete. ')); }
+          const n = el('button', 'btn ghost', to === 'win' ? 'Play again' : 'Try a different response'); n.type = 'button';
+          n.addEventListener('click', () => drawParents(to === 'win' ? 'start' : key)); nx.appendChild(n);
+        }
+      });
+      box.appendChild(b);
+    });
+  };
+  drawParents('start');
+
+  /* ---------- teachers: sorting ---------- */
+  const T_CARDS = [
+    ['Was near the top of the class; has handed in nothing for three weeks.', 'c', 'Check in. A sudden change from how a student usually is matters most.'],
+    ['Loud and excited the day before sports day.', 'n', 'Typical. Excitement before a big event is normal.'],
+    ['Has started giving favourite belongings away to friends.', 'u', 'Urgent. This can be a warning sign of suicide. Talk to them and refer the same day.'],
+    ['Has sat alone at every break for weeks.', 'c', 'Check in. Weeks of withdrawal is a pattern worth a quiet conversation.'],
+    ['Nervous before exams, like most of the class.', 'n', 'Typical. Some exam nerves are expected, and you can teach coping skills to everyone.'],
+    ['Comes to school with injuries they won\'t explain.', 'u', 'Urgent. Follow your school\'s safeguarding procedure today.']
+  ];
+  let tChecked = false;
+  const tBox = $('tCards');
+  const drawTeachers = () => {
+    tChecked = false; tBox.innerHTML = ''; $('tFb').innerHTML = '';
+    $('tCheck').textContent = 'Check my answers';
+    T_CARDS.forEach(([text]) => {
+      const c = el('button', 'card', text); c.type = 'button'; c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', () => { if (!tChecked) c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); });
+      tBox.appendChild(c);
+    });
+  };
+  $('tCheck').addEventListener('click', () => {
+    if (tChecked) { drawTeachers(); return; }
+    tChecked = true;
+    let right = 0;
+    [...tBox.children].forEach((c, i) => {
+      const [, kind, why] = T_CARDS[i];
+      const flagged = c.getAttribute('aria-pressed') === 'true';
+      if (flagged === (kind !== 'n')) right++;
+      c.appendChild(el('span', 'verdict ' + kind, why));
+    });
+    fb($('tFb'), right + ' of 6 sorted well. ', right === 6 ? 'You spotted every sign. Remember: notice, listen, refer. You don\'t have to diagnose.' : 'Read the feedback on each card. The key question is: is this a change, and is it lasting or risky?');
+    $('tCheck').textContent = 'Reset and try again';
+    award('signs');
+  });
+  drawTeachers();
+
+  /* ---------- ChatCare ---------- */
+  const C = {
+    en: { hi: "Hi, I'm Kujali. What's on your mind today?", opts: [
+      ["I'm really stressed about exams", "That sounds heavy. Stress before exams is very common. Want to try a 1-minute breathing exercise? Breathe in for 4, hold for 4, out for 6.", "g"],
+      ["I feel like nobody at school likes me", "I'm sorry you're feeling alone. You matter. Is there one person, at school or at home, you feel a bit safe with? A psychologist from our team will also check in with you.", "a"],
+      ["I don't want to be here anymore", "Thank you for telling me. You don't have to carry this alone. I'm connecting you with a psychologist and a trusted adult right now. If you are in danger, please call Childline Kenya on 116.", "r"]]},
+    sw: { hi: "Habari, mimi ni Kujali. Unajisikiaje leo?", opts: [
+      ["Nina wasiwasi mwingi kuhusu mitihani", "Pole, hiyo ni hali ngumu. Wanafunzi wengi huhisi hivyo. Tujaribu kupumua pamoja? Vuta pumzi hesabu nne, shikilia nne, toa sita.", "g"],
+      ["Nahisi hakuna anayenipenda shuleni", "Pole sana kwa kujisikia peke yako. Wewe ni muhimu. Kuna mtu mmoja unayemwamini? Mwanasaikolojia wetu pia atawasiliana nawe.", "a"],
+      ["Sitaki kuendelea kuishi", "Asante kwa kuniambia. Huko peke yako. Ninakuunganisha na mwanasaikolojia na mtu mzima unayemwamini sasa hivi. Ukiwa hatarini, piga Childline Kenya 116.", "r"]]},
+    sh: { hi: "Niaje! Ni Kujali hapa. Uko aje leo?", opts: [
+      ["Niko stressed sana na exams", "Pole, hiyo ni heavy. Si wewe pekee. Tujaribu kubreathe pamoja? Inhale nne, hold nne, exhale sita.", "g"],
+      ["Nahisi kama hakuna mtu ananipenda shule", "Pole sana. Wewe ni wa maana. Kuna mtu mmoja uko comfy naye? Psychologist wetu pia atakucheki.", "a"],
+      ["Sitaki kuwa hapa tena", "Asante kwa kunishow. Hauko peke yako. Nakuconnect na psychologist na mtu mzima unaamini sasa hivi. Kama uko hatarini, piga Childline Kenya 116.", "r"]]}
+  };
+  const msgs = $('msgs'), picks = $('picks');
+  const tri = { g: $('tG'), a: $('tA'), r: $('tR') };
+  const sysNote = { g: "Green · routine psychologist review", a: "Amber · psychologist follow-up within 24h", r: "Red · crisis escalation started" };
+  let lang = 'en', busy = false, timer = 0;
+  const add = (text, cls) => { const d = el('div', 'm ' + cls, text); msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
+  const setTri = k => Object.entries(tri).forEach(([key, e]) => e.classList.toggle('on', key === k));
+  const resetChat = () => {
+    clearTimeout(timer); busy = false; msgs.innerHTML = ''; setTri(null);
+    add(C[lang].hi, 'bot'); picks.innerHTML = '';
+    C[lang].opts.forEach(([q, a, level]) => {
+      const b = el('button', '', q); b.type = 'button';
+      b.addEventListener('click', () => {
+        if (busy) return; busy = true;
         while (msgs.children.length > 1) msgs.lastChild.remove();
-        setTri(null);
-        add(q, 'me');
-        const ty = document.createElement('div');
-        ty.className = 'typing';
-        ty.innerHTML = '<i></i><i></i><i></i>';
-        msgs.appendChild(ty);
-        timer = setTimeout(() => {
-          ty.remove();
-          add(a, 'bot');
-          add(sysNote[level], 'sys');
-          setTri(level);
-          busy = false;
-        }, calm ? 0 : 1100);
+        setTri(null); add(q, 'me');
+        const ty = el('div', 'typing'); ty.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(ty);
+        timer = setTimeout(() => { ty.remove(); add(a, 'bot'); add(sysNote[level], 'sys'); setTri(level); busy = false; award('chat'); }, calm ? 0 : 1100);
       });
       picks.appendChild(b);
     });
   };
-
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.l;
     document.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    reset();
+    resetChat();
   }));
-  reset();
+  resetChat();
 
-  document.getElementById('copy').addEventListener('click', async () => {
-    const out = document.getElementById('copied');
+  /* ---------- Jollof self-check ---------- */
+  document.querySelectorAll('#jOpts .opt').forEach(b => b.addEventListener('click', () => {
+    const ok = b.dataset.ok === '1';
+    document.querySelectorAll('#jOpts .opt').forEach(x => x.classList.remove('right', 'wrong'));
+    b.classList.add(ok ? 'right' : 'wrong');
+    fb($('jFb'), ok ? '✓ Correct. ' : '✗ Not quite. ', ok ? 'Two cooks in the same town and the same country: the difference comes from their own family recipes. That\'s the household level.' : 'They live in the same town and country, so it isn\'t that. Look at where each cook\'s recipe comes from.');
+    if (ok) award('jollof');
+  }));
+
+  /* ---------- copy ---------- */
+  $('copy').addEventListener('click', async () => {
+    const out = $('copied');
     try { await navigator.clipboard.writeText('beryl@newbeginningskwaground.org'); out.textContent = 'Copied to clipboard'; }
     catch (e) { out.textContent = 'Select the address above to copy it'; }
   });
