@@ -303,7 +303,7 @@ nav .scroll a:hover{background:var(--bg);color:var(--ink)}
 @media(max-width:760px){.panel{grid-template-columns:1fr;position:relative;top:auto;min-height:0}.panel .pic{height:200px}}
 
 /* more work */
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
 .tile{border-radius:30px;padding:28px;display:flex;flex-direction:column;transition:transform .3s}
 .tile:hover{transform:translateY(-6px)}
 .tile .meta{font-size:14px;font-weight:700;opacity:.75;margin-bottom:8px}
@@ -315,7 +315,29 @@ nav .scroll a:hover{background:var(--bg);color:var(--ink)}
 .t2{background:var(--blue);color:#fff}.t2 .go{background:#fff;color:#0b0b10}
 .t3{background:var(--card);border:1px solid var(--line)}.t3 .go.muted{background:var(--tint)}
 .t4{background:var(--lime);color:#0b0b10}
+.t5{background:var(--plum);color:#fff}.t5 .go{background:#fff;color:#0b0b10}
+.t3 .go,.t4 .go{border:0;cursor:pointer}
 @media(max-width:900px){.bento{grid-template-columns:1fr}}
+
+/* process + goals */
+.proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:44px;counter-reset:p}
+.proc div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px}
+.proc b{display:flex;align-items:center;gap:10px;font:800 19px "Inter Tight",sans-serif;margin-bottom:8px}
+.proc b:before{counter-increment:p;content:counter(p);width:32px;height:32px;flex:none;border-radius:50%;background:var(--lime);color:#0b0b10;display:grid;place-items:center;font-size:15px}
+.proc p{margin:0;font-size:15px;color:var(--soft)}
+.proc em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+@media(max-width:900px){.proc{grid-template-columns:1fr}}
+.goals .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.glist li{border-radius:28px;padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.glist li:nth-child(1){background:var(--lime);color:#0b0b10}
+.glist li:nth-child(2){background:var(--blue);color:#fff}
+.glist li:nth-child(3){background:var(--coral);color:#1a0d08}
+.glist li:nth-child(4){background:var(--plum);color:#fff}
+.glist span{font:900 44px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;opacity:.9}
+.glist h3{margin-bottom:8px}
+.glist p{margin:0;font-size:16px;opacity:.92}
+@media(max-width:900px){.goals .head,.glist{grid-template-columns:1fr}}
 
 /* impact */
 .impact{background:var(--blue);color:#fff}
@@ -393,11 +415,12 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
 <header class="hero band" id="top">
   <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
   <div class="wrap">
-    <span class="chip"><i></i>Open to learning &amp; instructional design internships</span>
-    <h1>A psychologist learning to be a <span>learning designer.</span></h1>
+    <span class="chip"><i></i>Looking for a team to learn from: learning design internships &amp; mentorship</span>
+    <h1>A psychologist becoming a <span>learning designer.</span></h1>
     <div class="row">
       <div>
-        <p class="lede">I'm Beryl Mungai, a licensed psychologist with 6+ years of work with children, parents and families in Kenya. Now I build the learning they never had: school programs, parent courses, storybooks, and Kujali ChatCare, a mental-health app for teens. I'm studying for an M.Ed. in Learning Design &amp; Technologies at Arizona State University.</p>
+        <p class="lede">I'm Beryl Mungai, a licensed psychologist. For 6+ years I've sat with children and their parents in therapy rooms in Kenya, and I kept seeing the same thing: by the time a family reached me, they had often struggled for months. Not because help didn't exist, but because no one had ever taught them what mental health is, what to look for, or where to go.</p>
+        <p class="lede">The missing piece wasn't more therapy. It was education. So now I design it: school programs, parent and teacher courses, storybooks, and Kujali ChatCare, a support app for teens. I'm studying for an M.Ed. in Learning Design &amp; Technologies at Arizona State University to learn to do it well.</p>
         <div class="creds">
           <div><b>6+ yrs</b><span>licensed psychologist, children &amp; families</span></div>
           <div><b>10,100+</b><span>students, parents &amp; teachers reached</span></div>
@@ -671,12 +694,21 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
 <section class="lens band" style="padding-top:0">
   <div class="wrap">
     <span class="kicker">05 · How I design</span>
-    <h2>Two lenses. One learner.</h2>
+    <h2>Two lenses. One learner, always at the centre.</h2>
+    <p class="lede" style="margin-top:22px">Whoever I'm building for, a six-year-old, a teen texting in Sheng, a worried parent or a busy teacher, I start with them: what they already believe, the language they think in, and what stops them asking for help. Then I look through two lenses at once.</p>
     <div class="rows">
       <div class="row"><div class="ps"><small>The psychologist knows</small>Children learn emotional skills by practising them, not by hearing a lecture.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Every lesson has a practice activity and a check that proves the skill.</div></div>
       <div class="row"><div class="ps"><small>The psychologist knows</small>Shame stops people asking for help.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Feedback that never humiliates, and private ways to respond.</div></div>
       <div class="row"><div class="ps"><small>The psychologist knows</small>Feelings live in the language you grew up in. Teens text in Sheng.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Content in English, Kiswahili and Sheng, tested with real learners.</div></div>
       <div class="row"><div class="ps"><small>The psychologist knows</small>Some content can bring up real distress in a child.</div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="ld"><small>So the designer builds</small>Safeguarding into the design itself: triage, referral routes and a trusted adult.</div></div>
+    </div>
+    <h3 style="margin-top:56px">My process, with the learner in every step</h3>
+    <div class="proc">
+      <div><b>Listen</b><em>Analyse</em><p>Talk to the learners first. ChatCare started with focus groups with 100 parents.</p></div>
+      <div><b>Define</b><em>Design</em><p>Write what the learner will be able to do, and how we'll know they can.</p></div>
+      <div><b>Build</b><em>Develop</em><p>Short chunks, real practice and kind feedback, in the learner's own language.</p></div>
+      <div><b>Try it</b><em>Implement</em><p>Pilot with real learners: a 4-week Kujali pilot came before the full program.</p></div>
+      <div><b>Improve</b><em>Evaluate</em><p>Measure and adjust. Kujali was evaluated with Aga Khan University and USIU, then grew.</p></div>
     </div>
     <div class="skills">
       <span>Backward design &amp; measurable objectives</span>
@@ -793,7 +825,17 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
           <li>Navigating sexuality and safe choices</li>
           <li>The family as a system of support</li>
         </ul>
-        <span class="go muted">Session plans on request</span>
+        <a class="go" href="mailto:beryl@newbeginningskwaground.org?subject=Session%20plans%20request%3A%20Kwa%20Ground%20na%20Wazazi">Request the session plans</a>
+      </article>
+      <article class="tile t5">
+        <span class="meta">Teacher curriculum · English &amp; Kiswahili</span>
+        <h3>Kwa Ground na Walimu</h3>
+        <ul>
+          <li>Helps teachers notice when a student is struggling, listen well, and refer them for support</li>
+          <li>Runs alongside every Kujali Intervention rollout in schools</li>
+          <li>Part of how 2,600+ parents and teachers have been trained</li>
+        </ul>
+        <a class="go" href="mailto:beryl@newbeginningskwaground.org?subject=Session%20plans%20request%3A%20Kwa%20Ground%20na%20Walimu">Request the session plans</a>
       </article>
       <article class="tile t4">
         <span class="meta">Children's media · part-funded by the Government of Kenya</span>
@@ -852,6 +894,24 @@ footer{background:var(--dark);color:#8c8597;padding:24px max(5vw,16px) 36px;font
       <li><span>President's Peace Building Award</span><em>2022</em></li>
       <li><span>Young African Leaders Initiative (YALI) Fellow</span><em>2020</em></li>
     </ul>
+  </div>
+</section>
+
+<section id="goals" class="goals band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">09 · Where I'm going</span>
+        <h2>My goals as a learning designer.</h2>
+      </div>
+      <p class="lede">I bring the psychology and years with real learners. What I want now is to learn the craft from people who design learning for a living, and then bring it home to Kenyan children, families and schools.</p>
+    </div>
+    <ol class="glist">
+      <li><span>01</span><div><h3>Learn inside a real design team</h3><p>Work alongside experienced learning designers through an internship or mentorship: how they scope projects, work with experts, build, test and ship.</p></div></li>
+      <li><span>02</span><div><h3>Build a mental-health learning pathway</h3><p>Connected, age-appropriate learning for children, parents and teachers, so the whole circle around a child learns together.</p></div></li>
+      <li><span>03</span><div><h3>Make learning tech that teaches</h3><p>Grow Kujali ChatCare into a tool where every conversation is also a small lesson, and design other digital and AI-supported learning.</p></div></li>
+      <li><span>04</span><div><h3>Design for African learners</h3><p>Learning in the languages people think and feel in, English, Kiswahili and Sheng, rooted in their own stories and context.</p></div></li>
+    </ol>
   </div>
 </section>
 
